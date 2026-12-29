@@ -29,8 +29,8 @@ Everything goes in `.specs/features/<feature>/` in the project, under version co
 ## 2. Start a project
 
 For a project without `.specs/`, run `new-project.sh <project-dir>` from this skill's folder. It
-adds `CLAUDE.md`, `.specs/project/`, `.adp/harness.yaml` and the safety hooks, and never overwrites
-a file. Then:
+adds `CLAUDE.md`, `.specs/project/`, `.adp/harness.yaml`, the safety hooks and a copy of both skills,
+and never overwrites a file. Each product gets its own repo and its own Claude project. Then:
 
 1. Fill in `CLAUDE.md` and `.specs/project/PROJECT.md`. For an existing app, read the code first and
    describe what it does today.

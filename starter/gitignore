@@ -1,6 +1,7 @@
-# Specs, checks and guides are shared. adp's run state is not.
+# Specs, checks, guides and skills are shared. adp's run state is not.
 !.specs/
 !.adp/
 .adp/*
 !.adp/harness.yaml
 !.adp/guides/
+!.claude/skills/adp/

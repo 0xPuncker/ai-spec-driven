@@ -15,3 +15,8 @@
 - Each feature has a folder in `.specs/features/`. Its `spec.md` is the source of truth. If the code has to differ, change the spec first.
 - A spec needs approval before any code is written.
 - The checks in `.adp/harness.yaml` must pass before each commit.
+
+## Never without asking
+
+- Force-push, `git reset --hard`, `git clean -f`, or push straight to the main branch.
+- Delete data, deploy to production, or change another project's repo.
