@@ -18,6 +18,9 @@ check() { # description command...
 }
 same() { [ "$1" = "$2" ]; }
 
+# People install from git, so a starter file that git ignores would be missing for them.
+check "every starter file is in git" same "$(git -C "$ROOT" ls-files --others starter)" ""
+
 if [ -n "${ADP_DIR:-}" ]; then
   mkdir -p "$SKILLS/adp"
   cp -R "$ADP_DIR/SKILL.md" "$ADP_DIR/templates" "$SKILLS/adp/"
