@@ -40,18 +40,43 @@ It works on new and existing projects and never overwrites a file. It adds:
 ```
 CLAUDE.md                     instructions Claude reads every session
 .specs/project/PROJECT.md     goals, limits and stack
+.specs/project/DESIGN.md      look and feel, taken from a reference app
 .specs/project/STATE.md       decisions and learnings
 .adp/harness.yaml             checks that must pass before each commit
-.claude/                      hook that blocks destructive commands
+.claude/hooks/                blocks destructive commands
+.claude/skills/               a copy of both skills
 ```
 
-Then tell Claude what you want to build, for example: "Spec out a price alert feature."
+Then tell Claude what you want to build, and which app it should look like. For example: "Set this up as
+a flight radar, with the design of this app: <Mobbin link>." Reading Mobbin needs its connector in Claude.
+
+## Run each project on its own
+
+Use one repo and one Claude project per product. This repo is only the template: no product work
+happens here. A product's repo carries its own skills, specs and rules, so it needs nothing from this
+one, and a later change here doesn't reach it.
+
+1. Create a private repo, run `new-project.sh` in it, and push to its main branch.
+2. Open [New project](https://claude.ai/code/projects/browse) on claude.ai, name it after the product,
+   and add **only that repo** under Context.
+3. In **Project settings > General**, keep "Let Claude access this project from elsewhere" off, and
+   turn off "Let this project and other projects message each other".
+
+Each Claude project then has its own chat, threads, files and memory. Connectors belong to your account,
+so every project can use them.
+
+Cloud threads load `CLAUDE.md` and the skills, but [don't run the repo's hooks](https://code.claude.com/docs/en/claude-projects#what-threads-pick-up-from-your-repositories).
+There, the "Never without asking" rules in `CLAUDE.md` are instructions, not a hard block. Protect the
+main branch on GitHub if you want one.
+
+To update the skills in a project, run `setup.sh`, delete `.claude/skills/adp` and
+`.claude/skills/spec-driven-dev` from the project, and run `new-project.sh` again.
 
 ## How a feature goes
 
 1. **Size it.** Small fixes skip the spec. Bigger work gets more documents.
 2. **Spec it.** You approve `.specs/features/<feature>/spec.md` before any code.
-3. **Design it**, if it is large. Screens start from linked references.
+3. **Design it**, if it is large. Screens follow `DESIGN.md`.
 4. **Build it.** adp writes tests and code task by task and runs the checks.
 5. **Review it.** The work arrives as a pull request that you merge.
 

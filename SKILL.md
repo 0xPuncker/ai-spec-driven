@@ -29,18 +29,37 @@ Everything goes in `.specs/features/<feature>/` in the project, under version co
 ## 2. Start a project
 
 For a project without `.specs/`, run `new-project.sh <project-dir>` from this skill's folder. It
-adds `CLAUDE.md`, `.specs/project/`, `.adp/harness.yaml` and the safety hooks, and never overwrites
-a file. Then:
+adds `CLAUDE.md`, `.specs/project/`, `.adp/harness.yaml`, the safety hooks and a copy of both skills,
+and never overwrites a file. Each product gets its own repo and its own Claude project. Then:
 
 1. Fill in `CLAUDE.md` and `.specs/project/PROJECT.md`. For an existing app, read the code first and
    describe what it does today.
 2. Set the commands in `.adp/harness.yaml` to ones that exist, and run each of them once.
-3. Leave no `{placeholder}` behind.
+3. If it has screens, take the design from a reference (below).
+4. Leave no `{placeholder}` behind.
+
+### Take the design from a reference
+
+Ask the user for one app they want it to look like, or use the link they gave. Then fill in
+`.specs/project/DESIGN.md`:
+
+1. **Look at the screens.** For a Mobbin link, search the Mobbin connector for that app by name and
+   check that each result really is that app. For a website, take screenshots. Look at the images:
+   don't describe an app from memory. Without access, ask the user for screenshots.
+2. **Cover the kinds of screen the project needs:** the main one, a list, a form, and an empty state.
+3. **Write down what you see:** colors, type, spacing, corners, and how buttons, fields, cards and
+   navigation behave. Read colors from the image pixels, and mark them as approximate.
+4. **Keep the project's own identity.** Follow the layout and style, but never copy a logo, brand
+   name, illustration, photo or text. Use a free font if the reference's font is licensed.
+5. **Show the user one real screen** as a mockup before building on it.
 
 ## 3. Write the spec
 
 Ask only what the code and `PROJECT.md` can't answer: the problem, who has it, what is out of scope,
 and how we'll know it worked.
+
+For a feature with screens, read `DESIGN.md`, make a mockup with its tokens in the feature's folder, and
+link the closest reference screens in the spec.
 
 Write `spec.md` from adp's `templates/SPEC.md`. Give each requirement an ID (`REQ-01`) and criteria
 that a test can check (`WHEN … THEN …`). Include what happens when things fail or data is missing.
@@ -56,9 +75,6 @@ reused. Then, as needed:
 - **Complex:** `rfc.md` from [RFC_TEMPLATE](templates/RFC_TEMPLATE.md) for a decision with real
   alternatives, and `domain.md` from [DOMAIN_MODEL_TEMPLATE](templates/DOMAIN_MODEL_TEMPLATE.md),
   using the [DDD guide](references/DDD_GUIDE.md).
-- **Any size with a screen:** collect two to five reference screens, for example from Mobbin. In the
-  spec or design, link each one and say what to take from it and what to leave. Borrow layout and
-  behavior, not another company's brand, copy or images.
 
 ## 5. Build with adp
 
@@ -78,6 +94,7 @@ folders. Follow the structure that is already there.
 
 - Every `REQ` has a passing test, or a written manual check.
 - `spec.md` matches what was built.
+- Screens match `DESIGN.md` on a computer and a phone. Compare screenshots with the mockup.
 - `STATE.md` has the decisions and anything the next feature should know.
 - Code is on a feature branch with a pull request. The user merges.
 

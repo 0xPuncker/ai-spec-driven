@@ -1,0 +1,3 @@
+# adp ignores these folders globally on machines that use it. The starter files must be tracked.
+!.specs/
+!.adp/

@@ -1,0 +1,20 @@
+# Checks that must pass before each commit. One plain command each: adp rejects
+# pipes, && and redirects. Delete the ones this project doesn't have.
+mode: sprint
+min_score: 85
+
+sensors:
+  typecheck: { command: npm run typecheck }
+  lint:      { command: npm run lint }
+  test:      { command: npm test }
+  build:     { command: npm run build }
+
+order: [typecheck, lint, test, build]
+
+evaluator:
+  enabled: true
+  timing: per_sprint
+
+autonomy:
+  clarify: critical
+  output: minimal

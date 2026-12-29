@@ -12,6 +12,7 @@ scope, spec, design and tests. The `adp` skill (github.com/0xPuncker/adp) covers
 ## Rules
 
 - Don't copy adp's templates, hooks or agents here. Change them in adp.
+- This is only the template. Product work happens in the product's own repo and Claude project.
 - `new-project.sh` must never overwrite a file and must be safe to run twice.
 - Run `./tests/test-install.sh` after changing the installer, the starter or links in `SKILL.md`.
   Set `ADP_DIR=/path/to/adp` to test against a local adp.

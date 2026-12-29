@@ -18,6 +18,9 @@ check() { # description command...
 }
 same() { [ "$1" = "$2" ]; }
 
+# People install from git, so a starter file that git ignores would be missing for them.
+check "every starter file is in git" same "$(git -C "$ROOT" ls-files --others starter)" ""
+
 if [ -n "${ADP_DIR:-}" ]; then
   mkdir -p "$SKILLS/adp"
   cp -R "$ADP_DIR/SKILL.md" "$ADP_DIR/templates" "$SKILLS/adp/"
@@ -33,10 +36,10 @@ for link in $(grep -oE '\]\((references|templates)/[^)]+\)' "$ROOT/SKILL.md" | s
   check "SKILL.md link: $link" test -f "$SKILLS/spec-driven-dev/$link"
 done
 
-# A project that already has files, on a machine where adp ignores specs globally
+# A project that already has files, on a machine with adp's global ignore list
 P="$TMP/app"
 mkdir -p "$P"
-printf '.specs/\n.adp/\n' > "$HOME/ignore"
+printf '.adp/\n.specs/\n.claude/skills/adp/\n' > "$HOME/ignore"
 git config --global core.excludesFile "$HOME/ignore"
 git init -q "$P"
 echo "mine" > "$P/CLAUDE.md"
@@ -50,11 +53,26 @@ check "second run changes nothing" same "$before" "$(cat "$P/.gitignore")"
 check "existing CLAUDE.md is kept" same "$(cat "$P/CLAUDE.md")" "mine"
 check "existing .gitignore line is kept" grep -qx 'node_modules/' "$P/.gitignore"
 
+echo "my change" >> "$P/.claude/skills/adp/SKILL.md"
+bash "$NEW" "$P" >/dev/null
+check "a changed skill is kept" grep -qx "my change" "$P/.claude/skills/adp/SKILL.md"
+
 touch "$P/.adp/state.json"
 git -C "$P" add -A
 tracked=$(git -C "$P" ls-files)
 check "specs are tracked" grep -qx '.specs/project/PROJECT.md' <<< "$tracked"
+check "design file is tracked" grep -qx ".specs/project/DESIGN.md" <<< "$tracked"
 check "checks are tracked" grep -qx '.adp/harness.yaml' <<< "$tracked"
+
+# Cloud threads only get what is in the repo: check a fresh clone, not the folder on disk.
+git -C "$P" -c user.name=t -c user.email=t@example.com commit -qm start
+git clone -q "$P" "$TMP/clone"
+for file in $(cd "$SKILLS/spec-driven-dev" && find SKILL.md references templates -type f); do
+  check "clone has spec-driven-dev/$file" test -f "$TMP/clone/.claude/skills/spec-driven-dev/$file"
+done
+check "clone has all of adp's templates" diff -r "$SKILLS/adp/templates" "$TMP/clone/.claude/skills/adp/templates"
+check "clone has adp" test -f "$TMP/clone/.claude/skills/adp/SKILL.md"
+
 if grep -q 'state.json' <<< "$tracked"; then echo "FAIL  run state is ignored"; exit 1; fi
 echo "ok    run state is ignored"
 
