@@ -1,0 +1,6 @@
+# Specs, checks and guides are shared. adp's run state is not.
+!.specs/
+!.adp/
+.adp/*
+!.adp/harness.yaml
+!.adp/guides/

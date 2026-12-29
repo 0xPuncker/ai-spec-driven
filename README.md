@@ -1,140 +1,73 @@
 # Spec-Driven Development
 
-A structured software development methodology that front-loads clarity before code generation to minimize wasted AI tokens and maximize first-shot accuracy.
+A starting point for building projects and MVPs with Claude Code: agree on a spec first, then let
+Claude build it with checks at every step.
 
-## Quick Start
+It has two parts that work together:
 
-### One-Line Installation
+| Part | What it does |
+|------|--------------|
+| **spec-driven-dev** (this repo) | Scope, spec, design and tests, with DDD, TDD, Clean Architecture and SOLID guides |
+| **[adp](https://github.com/0xPuncker/adp)** | Runs the work: tasks, checks, commits, reviewer agents and progress |
 
-**Linux/macOS:**
+## Install
+
+macOS, Linux, WSL or Git Bash:
+
 ```bash
-curl -sSL https://raw.githubusercontent.com/0xPuncker/ai-spec-driven/main/setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/0xPuncker/ai-spec-driven/main/setup.sh | bash
 ```
 
-**Windows (PowerShell):**
+Windows PowerShell:
+
 ```powershell
 irm https://raw.githubusercontent.com/0xPuncker/ai-spec-driven/main/setup.ps1 | iex
 ```
 
-**Windows (Command Prompt):**
-```cmd
-curl -o setup.bat https://raw.githubusercontent.com/0xPuncker/ai-spec-driven/main/scripts/setup.bat && setup.bat
-```
+This puts both skills in `~/.claude/skills`. It needs `git`. Restart Claude Code afterwards, and run
+it again to update. To uninstall, delete `spec-driven-dev` and `adp` from that folder.
 
-### Manual Installation
+If you installed an earlier version, also delete `~/.claude/plugins/cache/local/spec-driven-dev`.
 
-1. Clone this repository:
+## Start a project
+
 ```bash
-git clone https://github.com/0xPuncker/ai-spec-driven.git
-cd ai-spec-driven
+bash ~/.claude/skills/spec-driven-dev/new-project.sh /path/to/project
 ```
 
-2. Run the setup script for your platform:
-```bash
-./setup.sh              # Linux/macOS (main entry point)
-./scripts/setup.sh      # Linux/macOS (direct script)
-./scripts/setup.bat     # Windows Command Prompt  
-powershell ./scripts/setup.ps1  # Windows PowerShell
-```
-
-3. Restart Claude Code
-
-## Repository Structure
+It works on new and existing projects and never overwrites a file. It adds:
 
 ```
-ai-spec-driven/
-├── .claude-plugin/       # Plugin metadata
-├── scripts/             # Installation scripts
-│   ├── setup.sh        # Unix/Linux/macOS
-│   ├── setup.ps1       # PowerShell
-│   └── setup.bat       # Windows batch
-├── tests/               # Validation scripts
-│   └── test-install.sh # Installation validator
-├── references/          # DDD, TDD, Clean Architecture, SOLID guides
-├── templates/           # RFC and Domain Model templates
-├── SKILL.md            # Main methodology
-├── CLAUDE.md           # Repository documentation
-├── README.md           # This file
-└── INSTALL.md          # Detailed installation guide
+CLAUDE.md                     instructions Claude reads every session
+.specs/project/PROJECT.md     goals, limits and stack
+.specs/project/STATE.md       decisions and learnings
+.adp/harness.yaml             checks that must pass before each commit
+.claude/                      hook that blocks destructive commands
 ```
 
-## What This Does
+Then tell Claude what you want to build, for example: "Spec out a price alert feature."
 
-This skill enforces a strict development pipeline:
+## How a feature goes
+
+1. **Size it.** Small fixes skip the spec. Bigger work gets more documents.
+2. **Spec it.** You approve `.specs/features/<feature>/spec.md` before any code.
+3. **Design it**, if it is large. Screens start from linked references.
+4. **Build it.** adp writes tests and code task by task and runs the checks.
+5. **Review it.** The work arrives as a pull request that you merge.
+
+[SKILL.md](SKILL.md) has the full process.
+
+## Repository
 
 ```
-Phase 0: Intent Capture
-Phase 1: RFC Specification  
-Phase 2: Domain Model (DDD)
-Phase 3: Test Contracts (TDD)
-Phase 4: Implementation (Clean Architecture + SOLID)
-Phase 5: Review & Refactor
+SKILL.md          the process Claude follows
+references/       DDD, TDD, Clean Architecture and SOLID guides
+templates/        RFC and domain model, for complex work
+starter/          files that new-project.sh adds
+setup.sh, .ps1    installers
+tests/            ./tests/test-install.sh checks the installer end to end
 ```
-
-## Usage
-
-The skill is automatically triggered when you:
-
-- Mention "spec-driven development", "DDD", "TDD", "clean architecture", or "SOLID"
-- Say things like "let's plan this properly" or "I want to spec this out first"
-- Start a new project or feature of non-trivial complexity
-- Express frustration with AI-generated code quality
-
-## What's Included
-
-### Main Skill
-- **SKILL.md** - Complete methodology with gates, artifacts, and workflow
-
-### Reference Guides
-- **CLEAN_ARCH_GUIDE.md** - Layer structure and dependency rules
-- **DDD_GUIDE.md** - Domain-Driven Design workflow and concepts
-- **TDD_GUIDE.md** - Test-Driven Development strategy
-- **SOLID_GUIDE.md** - Code review checklist
-
-### Templates
-- **RFC_TEMPLATE.md** - Formal specification template
-- **DOMAIN_MODEL_TEMPLATE.md** - Domain modeling template
-
-## Platform Support
-
-✅ **Linux** - setup.sh  
-✅ **macOS** - setup.sh  
-✅ **Windows (PowerShell)** - setup.ps1  
-✅ **Windows (Command Prompt)** - setup.bat  
-✅ **Windows (Git Bash)** - setup.sh  
-✅ **Windows (WSL)** - setup.sh
-
-## Key Benefits
-
-- **80% first-shot accuracy** vs 30-40% with ad-hoc prompting
-- **Token efficiency** - Clear specs reduce wasted iterations
-- **Quality gates** - Each phase validates before proceeding
-- **Framework-agnostic** - Works with any language or stack
-- **Cross-platform** - Works on all major operating systems
-
-## Philosophy
-
-Every token spent on ambiguous prompts is a token wasted. This methodology ensures that by the time AI writes a single line of code, the spec is so precise that the first generation is usable.
-
-## Testing
-
-Run the installation validation:
-```bash
-./tests/test-install.sh    # Verify installation
-```
-
-## Troubleshooting
-
-For detailed installation instructions and troubleshooting, see [INSTALL.md](INSTALL.md).
 
 ## License
 
 MIT
-
-## Author
-
-0xPuncker - [GitHub](https://github.com/0xPuncker)
-
-## Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
