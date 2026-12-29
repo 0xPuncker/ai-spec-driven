@@ -54,6 +54,7 @@ touch "$P/.adp/state.json"
 git -C "$P" add -A
 tracked=$(git -C "$P" ls-files)
 check "specs are tracked" grep -qx '.specs/project/PROJECT.md' <<< "$tracked"
+check "design file is tracked" grep -qx ".specs/project/DESIGN.md" <<< "$tracked"
 check "checks are tracked" grep -qx '.adp/harness.yaml' <<< "$tracked"
 if grep -q 'state.json' <<< "$tracked"; then echo "FAIL  run state is ignored"; exit 1; fi
 echo "ok    run state is ignored"

@@ -40,18 +40,20 @@ It works on new and existing projects and never overwrites a file. It adds:
 ```
 CLAUDE.md                     instructions Claude reads every session
 .specs/project/PROJECT.md     goals, limits and stack
+.specs/project/DESIGN.md      look and feel, taken from a reference app
 .specs/project/STATE.md       decisions and learnings
 .adp/harness.yaml             checks that must pass before each commit
 .claude/                      hook that blocks destructive commands
 ```
 
-Then tell Claude what you want to build, for example: "Spec out a price alert feature."
+Then tell Claude what you want to build, and which app it should look like. For example: "Set this up as
+a flight radar, with the design of this app: <Mobbin link>." Reading Mobbin needs its connector in Claude.
 
 ## How a feature goes
 
 1. **Size it.** Small fixes skip the spec. Bigger work gets more documents.
 2. **Spec it.** You approve `.specs/features/<feature>/spec.md` before any code.
-3. **Design it**, if it is large. Screens start from linked references.
+3. **Design it**, if it is large. Screens follow `DESIGN.md`.
 4. **Build it.** adp writes tests and code task by task and runs the checks.
 5. **Review it.** The work arrives as a pull request that you merge.
 

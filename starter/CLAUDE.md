@@ -11,6 +11,7 @@
 
 - Use the `spec-driven-dev` skill for any change bigger than a small fix.
 - Read `.specs/project/PROJECT.md` for goals and limits, and `STATE.md` for past decisions.
+- Before any screen work, read `.specs/project/DESIGN.md` and use its tokens and parts.
 - Each feature has a folder in `.specs/features/`. Its `spec.md` is the source of truth. If the code has to differ, change the spec first.
 - A spec needs approval before any code is written.
 - The checks in `.adp/harness.yaml` must pass before each commit.
