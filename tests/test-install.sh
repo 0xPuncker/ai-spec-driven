@@ -57,6 +57,18 @@ echo "my change" >> "$P/.claude/skills/adp/SKILL.md"
 bash "$NEW" "$P" >/dev/null
 check "a changed skill is kept" grep -qx "my change" "$P/.claude/skills/adp/SKILL.md"
 
+
+# Claude Code skips an agent file without a name and description, and doesn't say so.
+agents=$(ls "$P/.claude/agents")
+check "the team and adp's agents are there" same "$(wc -w <<< "$agents" | tr -d ' ')" 8
+for agent in $agents; do
+  file="$P/.claude/agents/$agent"
+  check "agent $agent starts with a header" same "$(head -1 "$file")" "---"
+  check "agent $agent has its name" grep -qx "name: ${agent%.md}" "$file"
+  check "agent $agent has a description" grep -q '^description: "' "$file"
+  check "SKILL.md lists $agent" grep -q "\`${agent%.md}\`" "$ROOT/SKILL.md"
+done
+
 touch "$P/.adp/state.json"
 git -C "$P" add -A
 tracked=$(git -C "$P" ls-files)
@@ -71,6 +83,7 @@ for file in $(cd "$SKILLS/spec-driven-dev" && find SKILL.md references templates
   check "clone has spec-driven-dev/$file" test -f "$TMP/clone/.claude/skills/spec-driven-dev/$file"
 done
 check "clone has all of adp's templates" diff -r "$SKILLS/adp/templates" "$TMP/clone/.claude/skills/adp/templates"
+check "clone has the agents" diff -r "$P/.claude/agents" "$TMP/clone/.claude/agents"
 check "clone has adp" test -f "$TMP/clone/.claude/skills/adp/SKILL.md"
 
 if grep -q 'state.json' <<< "$tracked"; then echo "FAIL  run state is ignored"; exit 1; fi

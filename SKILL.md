@@ -53,6 +53,26 @@ Ask the user for one app they want it to look like, or use the link they gave. T
    name, illustration, photo or text. Use a free font if the reference's font is licensed.
 5. **Show the user one real screen** as a mockup before building on it.
 
+## The team
+
+A project has agents in `.claude/agents/`, one file each. You lead them: give each one its input, check
+what comes back, and talk to the user. They start without this conversation and can't ask the user anything.
+
+| Step | Agent | Hands back |
+|------|-------|------------|
+| Spec | `product-manager` | `spec.md` and open questions |
+| Screens | `designer` | `DESIGN.md`, a mockup, or differences from it |
+| Design, Large and Complex only | `architect` | `design.md` and `tasks.md` |
+| Failing tests, then trying to break it | `tester` | Tests, and proof for each `REQ` |
+| Build, one task at a time | `developer` | Code that passes the checks |
+| Build `[P]` tasks in parallel | adp's `worktree-agent` | A commit for each task |
+| Review | adp's `contract-reviewer` and `evaluator` | Gaps, then a score |
+
+- **Small:** no agents. **Medium:** `product-manager`, `developer` and `evaluator`, plus `designer` if it has screens.
+- Whoever built something never reviews it.
+- Only you commit, ask for approval and open the pull request, apart from `worktree-agent`'s own commits.
+- Each agent uses the user's plan, so call one only when it has real work to do.
+
 ## 3. Write the spec
 
 Ask only what the code and `PROJECT.md` can't answer: the problem, who has it, what is out of scope,

@@ -33,6 +33,11 @@ for hook in PreToolUse.sh SessionStart.sh; do
   add "$HOOKS/$hook" ".claude/hooks/$hook"
 done
 
+# adp's own reviewers and its parallel builder, next to the team in starter/.claude/agents
+for agent in "$ADP"/templates/agents/*.md; do
+  add "$agent" ".claude/agents/$(basename "$agent")"
+done
+
 add_skill() { # source name items...
   local source="$1" name="$2" dest="$PROJECT/.claude/skills/$2"; shift 2
   if [ -e "$dest" ]; then
