@@ -45,6 +45,7 @@ CLAUDE.md                     instructions Claude reads every session
 .adp/harness.yaml             checks that must pass before each commit
 .claude/hooks/                blocks destructive commands
 .claude/skills/               a copy of both skills
+.claude/agents/               the team, one file per agent
 ```
 
 Then tell Claude what you want to build, and which app it should look like. For example: "Set this up as
@@ -71,6 +72,27 @@ main branch on GitHub if you want one.
 
 To update the skills in a project, run `setup.sh`, delete `.claude/skills/adp` and
 `.claude/skills/spec-driven-dev` from the project, and run `new-project.sh` again.
+
+## The team
+
+Each file in `.claude/agents/` is one agent. Claude leads them, and you approve the spec and the pull request.
+
+| Agent | Job |
+|-------|-----|
+| `product-manager` | Writes the spec |
+| `designer` | Keeps screens true to `DESIGN.md` |
+| `architect` | Plans large features and splits them into tasks |
+| `developer` | Builds one task at a time, tests first |
+| `tester` | Tests against the spec and tries to break it |
+| `contract-reviewer`, `evaluator`, `worktree-agent` | From adp: check the plan, score the result, build in parallel |
+
+Claude calls them when a feature needs them. You can also ask by name: "ask the designer to compare the
+search screen with the mockup". To change an agent, edit its file in the project. To add one, add a file with
+a `name` and a `description` ([format](https://code.claude.com/docs/en/sub-agents#frontmatter-reference)).
+
+A project made before this gets the team when you run `setup.sh`, delete its `spec-driven-dev` and `adp`
+folders in `.claude/skills/`, and run `new-project.sh` again. Its `CLAUDE.md` is kept, so add the line about
+agents from [starter/CLAUDE.md](starter/CLAUDE.md) yourself.
 
 ## How a feature goes
 
