@@ -89,6 +89,10 @@ check "clone has adp" test -f "$TMP/clone/.claude/skills/adp/SKILL.md"
 if grep -q 'state.json' <<< "$tracked"; then echo "FAIL  run state is ignored"; exit 1; fi
 echo "ok    run state is ignored"
 
+check "commits and PRs carry no Claude lines" python3 -c '
+import json, sys
+assert json.load(open(sys.argv[1]))["attribution"] == {"commit": "", "pr": "", "sessionUrl": False}' "$P/.claude/settings.json"
+
 hook() { # command: prints the exit code of the project's registered hook
   local cmd code=0
   cmd=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["hooks"]["PreToolUse"][0]["hooks"][0]["command"])' "$P/.claude/settings.json")

@@ -17,6 +17,15 @@
 - For a feature with a spec, hand the work to the agents in `.claude/agents/`, as "The team" in the `spec-driven-dev` skill describes. Do small fixes yourself.
 - The checks in `.adp/harness.yaml` must pass before each commit.
 
+## Commits and pull requests
+
+- The repo's owner is the only author. Never add a `Co-Authored-By`, `Claude-Session` or "Generated with/by Claude Code" line to a commit, pull request or comment.
+- In a cloud thread, git starts out as Claude. Before the first commit, set the owner as author:
+  ```bash
+  git config user.name "$(gh api repos/{owner}/{repo} --jq .owner.login)"
+  git config user.email "$(gh api repos/{owner}/{repo} --jq '.owner|"\(.id)+\(.login)@users.noreply.github.com"')"
+  ```
+
 ## Never without asking
 
 - Force-push, `git reset --hard`, `git clean -f`, or push straight to the main branch.
