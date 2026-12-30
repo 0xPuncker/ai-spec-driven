@@ -38,7 +38,8 @@ bash ~/.claude/skills/spec-driven-dev/new-project.sh /path/to/project
 It works on new and existing projects and never overwrites a file. It adds:
 
 ```
-CLAUDE.md                     instructions Claude reads every session
+CLAUDE.md                     what this project is, and its commands
+AGENTS.md                     how Claude uses both skills, and the rules it follows
 .specs/project/PROJECT.md     goals, limits and stack
 .specs/project/DESIGN.md      look and feel, taken from a reference app
 .specs/project/STATE.md       decisions and learnings
@@ -67,7 +68,7 @@ Each Claude project then has its own chat, threads, files and memory. Connectors
 so every project can use them.
 
 Cloud threads load `CLAUDE.md` and the skills, but [don't run the repo's hooks](https://code.claude.com/docs/en/claude-projects#what-threads-pick-up-from-your-repositories).
-There, the "Never without asking" rules in `CLAUDE.md` are instructions, not a hard block. Protect the
+There, the "Never without asking" rules in `AGENTS.md` are instructions, not a hard block. Protect the
 main branch on GitHub if you want one.
 
 To update the skills in a project, run `setup.sh`, delete `.claude/skills/adp` and
@@ -91,8 +92,8 @@ search screen with the mockup". To change an agent, edit its file in the project
 a `name` and a `description` ([format](https://code.claude.com/docs/en/sub-agents#frontmatter-reference)).
 
 A project made before this gets the team when you run `setup.sh`, delete its `spec-driven-dev` and `adp`
-folders in `.claude/skills/`, and run `new-project.sh` again. Its `CLAUDE.md` is kept, so add the line about
-agents from [starter/CLAUDE.md](starter/CLAUDE.md) yourself.
+folders in `.claude/skills/`, and run `new-project.sh` again. Its own `CLAUDE.md` is kept, so add a line with
+`@AGENTS.md` to it: Claude reads `AGENTS.md` only through that line when there is a `CLAUDE.md`.
 
 ## How a feature goes
 
