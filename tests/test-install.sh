@@ -89,6 +89,8 @@ check "clone has adp" test -f "$TMP/clone/.claude/skills/adp/SKILL.md"
 if grep -q 'state.json' <<< "$tracked"; then echo "FAIL  run state is ignored"; exit 1; fi
 echo "ok    run state is ignored"
 
+check "AGENTS.md is added" test -f "$P/AGENTS.md"
+check "the starter CLAUDE.md loads AGENTS.md" grep -qx "@AGENTS.md" "$ROOT/starter/CLAUDE.md"
 check "commits and PRs carry no Claude lines" python3 -c '
 import json, sys
 assert json.load(open(sys.argv[1]))["attribution"] == {"commit": "", "pr": "", "sessionUrl": False}' "$P/.claude/settings.json"

@@ -7,6 +7,7 @@ scope, spec, design and tests. The `adp` skill (github.com/0xPuncker/adp) covers
 - `references/`: DDD, TDD, Clean Architecture and SOLID guides.
 - `templates/`: RFC and domain model, for complex work only.
 - `starter/`: files `new-project.sh` copies into a project. `starter/gitignore` is appended to the project's `.gitignore`.
+- `starter/AGENTS.md`: how a project uses both skills, and its rules. It is the same in every project. `starter/CLAUDE.md` imports it and holds what differs.
 - `starter/.claude/agents/`: the team, one agent per file. Reviewers come from adp. Keep the table in `SKILL.md` in step.
 - `setup.sh`, `setup.ps1`: install both skills into `~/.claude/skills`. Keep the two in step.
 
